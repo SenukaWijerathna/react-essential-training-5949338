@@ -1,5 +1,6 @@
+import { useEffect,useReducer } from 'react';
 import './App.css'
-import man from './images/man.png'
+// import man from './images/man.png'
 
 function Header({name, year}) {
   return (
@@ -22,10 +23,16 @@ const dishObjects=items.map((dish,i)=>({
   title: dish
 }))
 
-function Main({dishes}) {
+function Main({dishes, openStatus, toggle}) {
   return (
     <>
-      <img src={man} height={250} alt="man" />
+    <div>
+      <button onClick={console.log(toggle)}>Open/Close</button>
+      <h2>
+        Welcome to this beautiful restaurant! {openStatus ? "Open":"Closed"}
+      </h2>
+    </div>
+      {/* <img src={man} height={250} alt="man" /> */}
       <ul>
         {
           dishes.map((dish)=>(
@@ -38,11 +45,27 @@ function Main({dishes}) {
 }
 
 function App() {
+  const [status,toggle]=useReducer((status)=>!status, true);
+
+  useEffect(()=> {
+    console.log(`The restaurant is ${status?"open":"closed"}`)
+  },[status])
   return (
-    <div>
+    <>
+      <h1>
+        The restaurant is currently{" "}
+        {status? "open":"closed"}.
+      </h1>
+      <button onClick={toggle} 
+                        style={{padding: "1rem", marginInline: "42%", borderRadius:"1rem"}}
+                        >{status?"Close":"Open"} Restaurant</button>
       <Header name="Alex" year={new Date().getFullYear()}/>
-      <Main dishes={dishObjects}/>
-    </div>
+      <Main
+        dishes={dishObjects} 
+        openStatus={status}
+        onStatus={toggle}
+      />
+    </>
   );
 }
 
